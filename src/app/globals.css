@@ -1,17 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-charcoal: #202322;
-  --color-gold: #c6a36b;
-  --color-emerald-deep: #123d32;
-  --color-ivory: #f2ede3;
+  --color-charcoal: #12160f;
+  --color-gold: #bf9450;
+  --color-emerald-deep: #1d3a26;
+  --color-ivory: #edeade;
+  --color-moss: #66755a;
+  --color-bark: #6e4f35;
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", ui-sans-system, system-ui, sans-serif;
 }
 
 body {
-  background: #f2ede3;
-  color: #202322;
+  background: #edeade;
+  color: #12160f;
   font-family: var(--font-sans);
 }
 h1, h2, h3, .serif {
@@ -23,19 +25,19 @@ h1, h2, h3, .serif {
   letter-spacing: 0.12em;
   font-size: 0.78rem;
   padding: 0.85rem 1.6rem;
-  border: 1px solid #202322;
+  border: 1px solid #12160f;
   transition: all 0.2s ease;
   cursor: pointer;
   text-align: center;
 }
-.btn-dark { background: #202322; color: #f2ede3; }
-.btn-dark:hover { background: #123d32; }
-.btn-gold { background: #c6a36b; border-color: #c6a36b; color: #202322; }
-.btn-gold:hover { background: #b08d54; }
-.btn-outline:hover { background: #202322; color: #f2ede3; }
+.btn-dark { background: #12160f; color: #edeade; }
+.btn-dark:hover { background: #1d3a26; }
+.btn-gold { background: #bf9450; border-color: #bf9450; color: #12160f; }
+.btn-gold:hover { background: #a37c3c; }
+.btn-outline:hover { background: #12160f; color: #edeade; }
 .input {
   width: 100%;
-  border: 1px solid #c9c2b2;
+  border: 1px solid #b3b49c;
   background: #fff;
   padding: 0.65rem 0.8rem;
   font-size: 0.95rem;
@@ -46,5 +48,5 @@ h1, h2, h3, .serif {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   margin-bottom: 0.35rem;
-  color: #55584f;
+  color: #4c5844;
 }
