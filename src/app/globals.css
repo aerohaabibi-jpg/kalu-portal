@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-charcoal: #12160f;
-  --color-gold: #bf9450;
-  --color-emerald-deep: #1d3a26;
-  --color-ivory: #edeade;
-  --color-moss: #66755a;
-  --color-bark: #6e4f35;
+  --color-charcoal: #0b0e09;
+  --color-gold: #d9a441;
+  --color-emerald-deep: #2e5339;
+  --color-ivory: #efead8;
+  --color-moss: #8fa382;
+  --color-bark: #8a6742;
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", ui-sans-system, system-ui, sans-serif;
 }
 
 body {
-  background: #edeade;
-  color: #12160f;
+  background: #10130d;
+  color: #efead8;
   font-family: var(--font-sans);
 }
 h1, h2, h3, .serif {
@@ -25,20 +25,22 @@ h1, h2, h3, .serif {
   letter-spacing: 0.12em;
   font-size: 0.78rem;
   padding: 0.85rem 1.6rem;
-  border: 1px solid #12160f;
+  border: 1px solid #efead8;
+  color: #efead8;
   transition: all 0.2s ease;
   cursor: pointer;
   text-align: center;
 }
-.btn-dark { background: #12160f; color: #edeade; }
-.btn-dark:hover { background: #1d3a26; }
-.btn-gold { background: #bf9450; border-color: #bf9450; color: #12160f; }
-.btn-gold:hover { background: #a37c3c; }
-.btn-outline:hover { background: #12160f; color: #edeade; }
+.btn-dark { background: #efead8; color: #10130d; border-color: #efead8; }
+.btn-dark:hover { background: #2e5339; color: #efead8; border-color: #2e5339; }
+.btn-gold { background: #d9a441; border-color: #d9a441; color: #10130d; }
+.btn-gold:hover { background: #bf9450; border-color: #bf9450; }
+.btn-outline:hover { background: #2e5339; color: #efead8; }
 .input {
   width: 100%;
-  border: 1px solid #b3b49c;
-  background: #fff;
+  border: 1px solid #3a4630;
+  background: #141810;
+  color: #efead8;
   padding: 0.65rem 0.8rem;
   font-size: 0.95rem;
 }
@@ -48,5 +50,10 @@ h1, h2, h3, .serif {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   margin-bottom: 0.35rem;
-  color: #4c5844;
+  color: #a9b79b;
 }
+
+/* Dark forest theme: cards and panels that were white become deep moss-black */
+.bg-white { background-color: #1b2115; }
+.text-emerald-deep { color: #a8c69a; }
+.hover\:bg-ivory:hover { background-color: #26331f; }
