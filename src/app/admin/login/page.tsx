@@ -17,7 +17,7 @@ export default function AdminLoginPage() {
       const supabase = createClient();
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) setError("Login failed. Check your email and password (this is the admin user you created in Supabase).");
-      else router.push("/admin");
+      else window.location.assign("/admin");
     } catch {
       setError("The shop database is not connected yet. Add the Supabase keys first — see the README, Step 2.");
     }
