@@ -1,0 +1,180 @@
+import { NextResponse } from "next/server";
+import { getProducts } from "@/lib/data";
+import { systemPrompt, type CatalogueItem } from "@/lib/kalu-ai/knowledge";
+import type { Product } from "@/lib/types";
+
+/**
+ * KALU AI chat endpoint (Phase 1).
+ *
+ * - Server-side only. The AI API key (KALU_AI_API_KEY) is read from the
+ *   server environment and never sent to the browser.
+ * - Recommendations are grounded in the real Supabase catalogue fetched
+ *   here; the model is instructed to never invent products or prices.
+ * - If no API key is configured yet, a transparent rule-based assistant
+ *   answers from the same real catalogue (zero AI cost until the owner
+ *   switches the full AI on in Vercel).
+ */
+
+type ChatMessage = { role: "user" | "assistant"; content: string };
+
+function toCatalogue(products: Product[]): CatalogueItem[] {
+  return products
+    .filter((p) => p.is_active)
+    .map((p) => ({
+      id: p.id,
+      name: p.name,
+      price_lkr: p.price_lkr,
+      gender: p.gender,
+      category: p.category,
+      style: p.style,
+      colours: p.colours ?? [],
+      sizes: p.sizes ?? [],
+      fabric: p.fabric,
+      fit: p.fit,
+      stock: p.stock,
+      is_demo: p.is_demo,
+    }));
+}
+
+function productCards(products: Product[], ids: string[]) {
+  return ids
+    .map((id) => products.find((p) => p.id === id))
+    .filter((p): p is Product => Boolean(p))
+    .slice(0, 4)
+    .map((p) => ({
+      id: p.id,
+      name: p.name,
+      price_lkr: p.price_lkr,
+      image_url: p.image_url,
+      stock: p.stock,
+    }));
+}
+
+/** Rule-based fallback: honest, catalogue-only, no fake AI claims. */
+function ruleBasedReply(message: string, products: Product[]) {
+  const text = message.toLowerCase();
+  const active = products.filter((p) => p.is_active && p.stock > 0);
+
+  const wantsWomen = /\b(woman|women|female|girl|ladies|her|she)\b/.test(text);
+  const wantsMen = /\b(man|men|male|boy|gents|him|he)\b/.test(text);
+  const styleWords = [
+    "linen", "gurkha", "gurka", "baggy", "slim", "shirt", "pant", "trouser",
+    "dress", "vintage", "streetwear", "formal", "wedding", "office", "party",
+  ].filter((w) => text.includes(w));
+  const colourWords = [
+    "black", "white", "ivory", "cream", "green", "emerald", "gold", "blue",
+    "navy", "brown", "rust", "mustard", "red", "maroon", "grey", "gray",
+  ].filter((w) => text.includes(w));
+  const budgetMatch = text.match(/(\d{1,3}(?:,\d{3})+|\d{4,6})/);
+  const budget = budgetMatch ? parseInt(budgetMatch[1].replace(/,/g, ""), 10) : null;
+
+  const scored = active
+    .map((p) => {
+      let score = 0;
+      const hay = `${p.name} ${p.category} ${p.style ?? ""} ${p.fabric ?? ""} ${p.fit ?? ""}`.toLowerCase();
+      if (wantsWomen && (p.gender === "women" || p.gender === "unisex")) score += 3;
+      if (wantsMen && (p.gender === "men" || p.gender === "unisex")) score += 3;
+      for (const w of styleWords) if (hay.includes(w)) score += 2;
+      for (const c of colourWords)
+        if ((p.colours ?? []).some((x) => x.toLowerCase().includes(c))) score += 2;
+      if (budget && p.price_lkr <= budget) score += 2;
+      if (budget && p.price_lkr > budget) score -= 3;
+      return { p, score };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
+
+  const picks = (scored.length ? scored.map((x) => x.p) : active.slice(0, 3));
+
+  let advice = "";
+  if (/linen/.test(text))
+    advice =
+      "Linen is perfect for Sri Lanka's heat: it breathes, absorbs moisture and its natural texture is part of the look. ";
+  else if (/dark|brown skin|skin tone|complexion|colour.*suit|suit.*colour/.test(text))
+    advice =
+      "For brown and darker skin tones, ivory, cream, champagne gold, deep emerald, rust and mustard look especially striking. ";
+  else if (/wedding/.test(text))
+    advice =
+      "For a wedding, choose a refined fabric and a rich colour, and keep the fit clean and comfortable for a long day. ";
+  else if (/office|work/.test(text))
+    advice =
+      "For office wear, smart casual in muted colours with a regular or tailored fit keeps you sharp and comfortable. ";
+
+  const list = picks
+    .map((p) => `• ${p.name} — LKR ${p.price_lkr.toLocaleString("en-LK")}`)
+    .join("\n");
+
+  const reply =
+    `Welcome to KALU — OWN YOUR SHADE. ${advice}` +
+    (list
+      ? `From our current collection, these could work for you:\n${list}\nTell me the occasion, colours you like, or your budget and I will narrow it down.`
+      : "Tell me the occasion, colours you like, your fit preference or budget, and I will find pieces for you.");
+
+  return { reply, ids: picks.map((p) => p.id) };
+}
+
+export async function POST(req: Request) {
+  let messages: ChatMessage[] = [];
+  try {
+    const body = await req.json();
+    messages = Array.isArray(body?.messages) ? body.messages.slice(-12) : [];
+  } catch {
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  }
+  const lastUser = [...messages].reverse().find((m) => m.role === "user");
+  if (!lastUser?.content?.trim())
+    return NextResponse.json({ error: "Say something to KALU AI first." }, { status: 400 });
+
+  const products = await getProducts();
+  const apiKey = process.env.KALU_AI_API_KEY;
+
+  if (!apiKey) {
+    const { reply, ids } = ruleBasedReply(lastUser.content, products);
+    return NextResponse.json({
+      reply,
+      products: productCards(products, ids),
+      mode: "rules",
+    });
+  }
+
+  try {
+    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model: process.env.KALU_AI_MODEL || "gpt-4o-mini",
+        temperature: 0.7,
+        messages: [
+          { role: "system", content: systemPrompt(toCatalogue(products)) },
+          ...messages.map((m) => ({ role: m.role, content: m.content })),
+        ],
+      }),
+    });
+    if (!res.ok) throw new Error(`AI provider error ${res.status}`);
+    const data = await res.json();
+    let reply: string = data?.choices?.[0]?.message?.content ?? "";
+    let ids: string[] = [];
+    const match = reply.match(/PRODUCTS:\s*([0-9a-fA-F,\-\s]+)\s*$/m);
+    if (match) {
+      ids = match[1].split(",").map((s) => s.trim()).filter(Boolean);
+      reply = reply.replace(match[0], "").trim();
+    }
+    return NextResponse.json({
+      reply: reply || "Tell me a little more about what you are looking for.",
+      products: productCards(products, ids),
+      mode: "ai",
+    });
+  } catch {
+    // Never break the shop because the AI provider is down: fall back.
+    const { reply, ids } = ruleBasedReply(lastUser.content, products);
+    return NextResponse.json({
+      reply,
+      products: productCards(products, ids),
+      mode: "rules-fallback",
+    });
+  }
+}
