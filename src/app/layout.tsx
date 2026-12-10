@@ -3,6 +3,7 @@ import "./globals.css";
 import { CartProvider } from "@/lib/cart";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import AskKalu from "@/components/AskKalu";
 
 export const metadata: Metadata = {
   title: "KALU — Own Your Shade",
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <main className="mx-auto max-w-7xl px-4">{children}</main>
           <Footer />
+          <AskKalu />
         </CartProvider>
       </body>
     </html>
