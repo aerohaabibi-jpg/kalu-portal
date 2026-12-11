@@ -57,3 +57,40 @@ h1, h2, h3, .serif {
 .bg-white { background-color: #1b2115; }
 .text-emerald-deep { color: #a8c69a; }
 .hover\:bg-ivory:hover { background-color: #26331f; }
+
+/* ---- Design phase: motion & atmosphere (2026-12-11) ---- */
+html { scroll-behavior: smooth; }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-zoom { animation: none; }
+}
+
+/* Slow cinematic hero zoom */
+@keyframes heroZoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+.hero-zoom { animation: heroZoom 9s ease-out forwards; }
+
+/* Gold shimmer line under headings */
+.gold-line {
+  width: 72px; height: 2px; margin: 14px auto 0;
+  background: linear-gradient(90deg, transparent, #d9a441, transparent);
+}
+
+/* Product cards lift on hover */
+.card-lift { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease; }
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  border-color: rgba(217, 164, 65, 0.55);
+}
