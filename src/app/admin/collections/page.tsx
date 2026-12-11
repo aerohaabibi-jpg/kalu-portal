@@ -6,7 +6,7 @@ import type { Collection } from "@/lib/types";
 export default async function AdminCollections({
   searchParams,
 }: {
-  searchParams: Promise<{ edit?: string }>;
+  searchParams: Promise<{ edit?: string; error?: string }>;
 }) {
   const sp = await searchParams;
   if (!isSupabaseConfigured()) return <p className="text-sm opacity-80">Connect Supabase first (README Step 2) to manage collections.</p>;
@@ -17,6 +17,9 @@ export default async function AdminCollections({
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
       <div>
+        {sp.error && (
+          <p className="mb-4 border border-red-800 bg-red-50 text-red-900 text-sm p-3">{sp.error}</p>
+        )}
         <h2 className="serif text-2xl">Collections ({cs.length})</h2>
         <div className="mt-3 bg-white border border-black/5 divide-y divide-black/5">
           {cs.map((c) => (
