@@ -90,16 +90,16 @@ export default async function HomePage() {
         <Reveal><h2 className="serif text-3xl md:text-4xl text-center">The Details</h2><div className="gold-line" /></Reveal>
         <div className="mt-8 grid gap-5 sm:grid-cols-3">
           {[
-            { src: "/designs/detail-shirt-collar.webp", label: "Camp Collar · Natural Linen" },
-            { src: "/designs/detail-buttons.webp", label: "Button Style · Hand Finished" },
-            { src: "/designs/detail-gurkha-buckles.webp", label: "Gurkha Buckles · Double Strap" },
+            { src: "/designs/detail-shirt-collar.webp", label: "Camp Collar · Natural Linen", href: "/customize?focus=collar" },
+            { src: "/designs/detail-buttons.webp", label: "Button Style · Hand Finished", href: "/customize?focus=buttons" },
+            { src: "/designs/detail-gurkha-buckles.webp", label: "Gurkha Buckles · Double Strap", href: "/customize?focus=buckles" },
           ].map((d, i) => (
             <Reveal key={d.src} delay={i * 120}>
-              <div className="group overflow-hidden border border-black/5 card-lift">
+              <Link href={d.href} className="group block overflow-hidden border border-black/5 card-lift">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={d.src} alt={d.label} className="aspect-[3/4] w-full object-cover group-hover:scale-105 transition duration-700" />
-                <p className="bg-white px-4 py-3 text-center text-xs uppercase tracking-[0.25em] text-gold">{d.label}</p>
-              </div>
+                <p className="bg-white px-4 py-3 text-center text-xs uppercase tracking-[0.25em] text-gold">{d.label} — Tap to Customize</p>
+              </Link>
             </Reveal>
           ))}
         </div>

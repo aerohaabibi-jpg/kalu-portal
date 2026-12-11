@@ -217,3 +217,38 @@ export async function signOut() {
   await supabase.auth.signOut();
   redirect("/admin/login");
 }
+
+export type CustomizationResult = { ok: true } | { ok: false; error: string };
+
+/** Customer customization request from The Details / Customize page. */
+export async function submitCustomization(input: {
+  customer_name: string;
+  phone: string;
+  product_name?: string;
+  collar_type?: string;
+  button_style?: string;
+  button_colour?: string;
+  gurkha_stripes?: string;
+  buckle_colour?: string;
+  message?: string;
+}): Promise<CustomizationResult> {
+  if (!isSupabaseConfigured()) return { ok: false, error: "Shop database not connected yet." };
+  if (!input.customer_name.trim()) return { ok: false, error: "Please enter your name." };
+  if (!validSriLankanPhone(input.phone))
+    return { ok: false, error: "Please enter a valid Sri Lankan phone number (for example 077 123 4567)." };
+  const supabase = await createClient();
+  const { error } = await supabase.from("customizations").insert({
+    customer_name: input.customer_name.trim(),
+    phone: input.phone.trim(),
+    product_name: input.product_name || null,
+    collar_type: input.collar_type || null,
+    button_style: input.button_style || null,
+    button_colour: input.button_colour || null,
+    gurkha_stripes: input.gurkha_stripes || null,
+    buckle_colour: input.buckle_colour || null,
+    message: input.message?.trim() || null,
+  });
+  if (error) return { ok: false, error: "Could not save your customization. Please try again." };
+  revalidatePath("/admin/customizations");
+  return { ok: true };
+}
