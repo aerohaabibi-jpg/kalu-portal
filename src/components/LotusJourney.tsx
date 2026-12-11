@@ -37,10 +37,10 @@ export default function LotusJourney() {
       <div ref={ref} style={{ transformStyle: "preserve-3d", willChange: "transform, opacity" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/designs/lotus.webp"
+          src="/designs/lotus.png"
           alt=""
-          className="w-[340px] max-w-[70vw] rounded-full"
-          style={{ mixBlendMode: "screen", filter: "drop-shadow(0 0 42px rgba(232,180,160,0.45))" }}
+          className="w-[340px] max-w-[70vw]"
+          style={{ filter: "drop-shadow(0 0 42px rgba(232,180,160,0.45))" }}
         />
       </div>
     </div>
