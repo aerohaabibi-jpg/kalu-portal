@@ -101,13 +101,12 @@ html { scroll-behavior: smooth; }
   pointer-events: none; z-index: 9999;
   background: radial-gradient(circle, rgba(239,234,216,.75), rgba(217,164,65,.4) 55%, rgba(217,164,65,0) 72%);
   filter: blur(4px);
-  animation: smokePuff 1.2s ease-out forwards;
+  animation: smokePuff 1.6s ease-out forwards;
 }
 @keyframes smokePuff {
   0% { opacity: .9; transform: translate(-50%,-50%) scale(.5); }
   100% { opacity: 0; transform: translate(-50%,-130%) scale(2.2); }
 }
-@media (prefers-reduced-motion: reduce) { .smoke-puff { display: none; } }
 
 /* Brand letters pop when cursor passes */
 .brand-letter {
