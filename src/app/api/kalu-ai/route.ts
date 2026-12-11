@@ -61,10 +61,15 @@ function ruleBasedReply(message: string, products: Product[]) {
     "linen", "gurkha", "gurka", "baggy", "slim", "shirt", "pant", "trouser",
     "dress", "vintage", "streetwear", "formal", "wedding", "office", "party",
   ].filter((w) => text.includes(w));
+  // Skin-tone context: "black/dark/brown skin", "oily skin", complexion, tone.
+  // In that case black/dark describes the PERSON, not a colour they want to wear.
+  const skinContext = /skin|complexion|undertone|oily/.test(text);
+  const darkSkin = skinContext && /black|dark|brown|deep/.test(text);
+  const oilySkin = /oily/.test(text);
   const colourWords = [
     "black", "white", "ivory", "cream", "green", "emerald", "gold", "blue",
     "navy", "brown", "rust", "mustard", "red", "maroon", "grey", "gray",
-  ].filter((w) => text.includes(w));
+  ].filter((w) => text.includes(w) && !(skinContext && (w === "black" || w === "brown")));
   const budgetMatch = text.match(/(\d{1,3}(?:,\d{3})+|\d{4,6})/);
   const budget = budgetMatch ? parseInt(budgetMatch[1].replace(/,/g, ""), 10) : null;
 
@@ -77,6 +82,14 @@ function ruleBasedReply(message: string, products: Product[]) {
       for (const w of styleWords) if (hay.includes(w)) score += 2;
       for (const c of colourWords)
         if ((p.colours ?? []).some((x) => x.toLowerCase().includes(c))) score += 2;
+      if (darkSkin) {
+        // Colours that glow against deep skin; black-on-black can look flat.
+        const cols = (p.colours ?? []).join(" ").toLowerCase() + " " + p.name.toLowerCase();
+        if (/ivory|cream|sand|mustard|emerald|rust|gold|white|olive|terracotta/.test(cols)) score += 4;
+        if (/black|charcoal|navy/.test(cols)) score -= 3;
+      }
+      if (oilySkin && /linen|cotton/.test(hay)) score += 3; // breathable for oily skin/heat
+      if (/casual/.test(text) && /shirt/.test(hay)) score += 2;
       if (budget && p.price_lkr <= budget) score += 2;
       if (budget && p.price_lkr > budget) score -= 3;
       return { p, score };
@@ -88,7 +101,14 @@ function ruleBasedReply(message: string, products: Product[]) {
   const picks = (scored.length ? scored.map((x) => x.p) : active.slice(0, 3));
 
   let advice = "";
-  if (/linen/.test(text))
+  if (darkSkin)
+    advice =
+      "For deep/black skin, colours with warmth and contrast make you glow: ivory, cream, sand, mustard, deep emerald, rust and champagne gold. " +
+      "Pure black can look a little flat against deep skin unless you add contrast (a gold chain, light trousers). " +
+      (oilySkin
+        ? "For oily skin in our heat, breathable linen or cotton is your friend — it absorbs moisture and keeps the shirt from clinging or shining. "
+        : "");
+  else if (/linen/.test(text))
     advice =
       "Linen is perfect for Sri Lanka's heat: it breathes, absorbs moisture and its natural texture is part of the look. ";
   else if (/dark|brown skin|skin tone|complexion|colour.*suit|suit.*colour/.test(text))
