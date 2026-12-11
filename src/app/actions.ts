@@ -138,8 +138,25 @@ export async function saveProduct(formData: FormData) {
     is_active: formData.get("is_active") === "on",
     is_demo: false,
   };
-  if (id) await supabase.from("products").update(row).eq("id", id);
-  else await supabase.from("products").insert(row);
+  // Direct photo upload: if the owner chose a file, store it in the
+  // public "product-images" bucket and use its public URL.
+  const imageFile = formData.get("image_file");
+  if (imageFile instanceof File && imageFile.size > 0) {
+    const ext = (imageFile.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const path = `products/${Date.now()}-${row.slug}.${ext || "jpg"}`;
+    const { error: upErr } = await supabase.storage
+      .from("product-images")
+      .upload(path, imageFile, { contentType: imageFile.type || "image/jpeg", upsert: true });
+    if (upErr)
+      redirect(`/admin/products?error=${encodeURIComponent(`Photo upload failed: ${upErr.message}`)}`);
+    row.image_url = supabase.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+  }
+
+  const { error } = id
+    ? await supabase.from("products").update(row).eq("id", id)
+    : await supabase.from("products").insert(row);
+  if (error)
+    redirect(`/admin/products?error=${encodeURIComponent(`Product could not be saved: ${error.message}`)}`);
   revalidatePath("/admin/products");
   revalidatePath("/shop");
   redirect("/admin/products");
@@ -164,8 +181,11 @@ export async function saveCollection(formData: FormData) {
     image_url: String(formData.get("image_url") || "") || null,
     is_active: true,
   };
-  if (id) await supabase.from("collections").update(row).eq("id", id);
-  else await supabase.from("collections").insert(row);
+  const { error } = id
+    ? await supabase.from("collections").update(row).eq("id", id)
+    : await supabase.from("collections").insert(row);
+  if (error)
+    redirect(`/admin/collections?error=${encodeURIComponent(`Collection could not be saved: ${error.message}`)}`);
   revalidatePath("/admin/collections");
   redirect("/admin/collections");
 }
