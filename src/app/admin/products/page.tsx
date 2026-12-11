@@ -7,7 +7,7 @@ import type { Collection, Product } from "@/lib/types";
 export default async function AdminProducts({
   searchParams,
 }: {
-  searchParams: Promise<{ edit?: string }>;
+  searchParams: Promise<{ edit?: string; error?: string }>;
 }) {
   const sp = await searchParams;
   if (!isSupabaseConfigured()) return <p className="text-sm opacity-80">Connect Supabase first (README Step 2) to manage real products.</p>;
@@ -23,6 +23,9 @@ export default async function AdminProducts({
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_380px]">
       <div>
+        {sp.error && (
+          <p className="mb-4 border border-red-800 bg-red-50 text-red-900 text-sm p-3">{sp.error}</p>
+        )}
         <h2 className="serif text-2xl">Products ({ps.length})</h2>
         <div className="mt-3 bg-white border border-black/5 divide-y divide-black/5">
           {ps.map((p) => (
@@ -74,7 +77,16 @@ export default async function AdminProducts({
                 {cs.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select></div>
           </div>
-          <div><label className="label">Image URL (paste a photo link)</label><input name="image_url" className="input" defaultValue={editing?.image_url ?? ""} placeholder="https://…" /></div>
+          <div>
+            <label className="label">Product photo — upload your design</label>
+            <input name="image_file" type="file" accept="image/*" className="input" />
+            <p className="text-xs opacity-60 mt-1">Choose a photo from your phone/computer. It uploads directly — no link needed.</p>
+            {editing?.image_url && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={editing.image_url} alt={editing.name} className="mt-2 h-28 w-24 object-cover border border-black/10" />
+            )}
+          </div>
+          <div><label className="label">…or paste an image link instead</label><input name="image_url" className="input" defaultValue={editing?.image_url ?? ""} placeholder="https://…" /></div>
           <div className="grid grid-cols-2 gap-3">
             <div><label className="label">Colours (comma separated)</label><input name="colours" className="input" defaultValue={editing?.colours.join(", ") ?? "Ivory"} /></div>
             <div><label className="label">Sizes (comma separated)</label><input name="sizes" className="input" defaultValue={editing?.sizes.join(", ") ?? "S, M, L, XL"} /></div>
