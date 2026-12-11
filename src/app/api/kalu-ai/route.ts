@@ -63,9 +63,20 @@ function ruleBasedReply(message: string, products: Product[]) {
   ].filter((w) => text.includes(w));
   // Skin-tone context: "black/dark/brown skin", "oily skin", complexion, tone.
   // In that case black/dark describes the PERSON, not a colour they want to wear.
-  const skinContext = /skin|complexion|undertone|oily/.test(text);
-  const darkSkin = skinContext && /black|dark|brown|deep/.test(text);
+  const skinContext = /skin|complexion|undertone|oily|dry|sensitive/.test(text);
+  const deepSkin = /black skin|dark skin|deep skin|skin is black|skin is dark|very dark/.test(text);
+  const brownSkin = /brown skin|skin is brown|medium skin|wheatish|tan skin/.test(text);
+  const fairSkin = /fair skin|light skin|white skin|skin is fair|pale skin/.test(text);
+  const darkSkin = deepSkin || brownSkin;
   const oilySkin = /oily/.test(text);
+  const drySkin = /dry skin|skin is dry/.test(text);
+  const occasion =
+    /wedding|marriage/.test(text) ? "wedding" :
+    /dating|date night|\bdate\b|girlfriend|boyfriend/.test(text) ? "dating" :
+    /office|work|interview|meeting/.test(text) ? "office" :
+    /party|night out|club/.test(text) ? "party" :
+    /beach|holiday|vacation|trip/.test(text) ? "beach" :
+    /casual|daily|everyday|normal wear/.test(text) ? "casual" : null;
   const colourWords = [
     "black", "white", "ivory", "cream", "green", "emerald", "gold", "blue",
     "navy", "brown", "rust", "mustard", "red", "maroon", "grey", "gray",
@@ -89,7 +100,15 @@ function ruleBasedReply(message: string, products: Product[]) {
         if (/black|charcoal|navy/.test(cols)) score -= 3;
       }
       if (oilySkin && /linen|cotton/.test(hay)) score += 3; // breathable for oily skin/heat
-      if (/casual/.test(text) && /shirt/.test(hay)) score += 2;
+      if (drySkin && /linen|cotton|soft/.test(hay)) score += 2;
+      if (fairSkin) {
+        const cols2 = (p.colours ?? []).join(" ").toLowerCase() + " " + p.name.toLowerCase();
+        if (/emerald|navy|rust|maroon|olive|charcoal|black/.test(cols2)) score += 3;
+        if (/ivory|cream|white|sand/.test(cols2)) score -= 1; // can wash out fair skin
+      }
+      if (occasion === "casual" && /shirt/.test(hay)) score += 2;
+      if ((occasion === "wedding" || occasion === "dating") && /shirt/.test(hay)) score += 2;
+      if (occasion === "dating" && /emerald|black|ivory/.test((p.colours ?? []).join(" ").toLowerCase())) score += 2;
       if (budget && p.price_lkr <= budget) score += 2;
       if (budget && p.price_lkr > budget) score -= 3;
       return { p, score };
@@ -100,24 +119,34 @@ function ruleBasedReply(message: string, products: Product[]) {
 
   const picks = (scored.length ? scored.map((x) => x.p) : active.slice(0, 3));
 
-  let advice = "";
-  if (darkSkin)
-    advice =
+  const parts: string[] = [];
+  if (occasion === "dating") parts.push("For a date, go confident and clean: a well-fitted shirt, sleeves neat, one strong colour.");
+  if (occasion === "wedding") parts.push("For a wedding, choose a refined fabric and a rich colour, comfortable for a long day.");
+  if (occasion === "casual") parts.push("For casual wear, comfort first: relaxed fit, easy colours you can wear all day.");
+  if (occasion === "office") parts.push("For office, smart casual in muted colours with a clean fit keeps you sharp.");
+  if (occasion === "party") parts.push("For a party, a deeper/richer colour with a little shine or texture stands out at night.");
+  if (occasion === "beach") parts.push("For the beach, light breathable linen in sand/ivory tones is perfect.");
+  if (fairSkin) parts.push("For fair skin, deep emerald, navy, rust, maroon and charcoal give beautiful contrast; very pale ivory/white can wash you out a little.");
+  if (brownSkin) parts.push("Brown skin carries almost every colour beautifully — ivory, emerald, mustard and rust especially glow on you.");
+  if (drySkin) parts.push("For dry skin, soft cotton or linen blends feel gentler; avoid rough, scratchy fabrics against the skin.");
+  let advice = parts.length ? parts.join(" ") + " " : "";
+  if (deepSkin)
+    advice +=
       "For deep/black skin, colours with warmth and contrast make you glow: ivory, cream, sand, mustard, deep emerald, rust and champagne gold. " +
       "Pure black can look a little flat against deep skin unless you add contrast (a gold chain, light trousers). " +
       (oilySkin
         ? "For oily skin in our heat, breathable linen or cotton is your friend — it absorbs moisture and keeps the shirt from clinging or shining. "
         : "");
-  else if (/linen/.test(text))
+  else if (!advice && /linen/.test(text))
     advice =
       "Linen is perfect for Sri Lanka's heat: it breathes, absorbs moisture and its natural texture is part of the look. ";
-  else if (/dark|brown skin|skin tone|complexion|colour.*suit|suit.*colour/.test(text))
+  else if (!advice && /skin tone|complexion|colour.*suit|suit.*colour/.test(text))
     advice =
       "For brown and darker skin tones, ivory, cream, champagne gold, deep emerald, rust and mustard look especially striking. ";
-  else if (/wedding/.test(text))
+  else if (!advice && /wedding/.test(text))
     advice =
       "For a wedding, choose a refined fabric and a rich colour, and keep the fit clean and comfortable for a long day. ";
-  else if (/office|work/.test(text))
+  else if (!advice && /office|work/.test(text))
     advice =
       "For office wear, smart casual in muted colours with a regular or tailored fit keeps you sharp and comfortable. ";
 
