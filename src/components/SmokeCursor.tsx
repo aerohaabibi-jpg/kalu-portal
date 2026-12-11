@@ -14,10 +14,11 @@ export default function SmokeCursor() {
       s.style.left = `${e.clientX + (Math.random() * 10 - 5)}px`;
       s.style.top = `${e.clientY + (Math.random() * 8 - 4)}px`;
       document.body.appendChild(s);
-      setTimeout(() => s.remove(), 1150);
+      setTimeout(() => s.remove(), 1650);
     };
     window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
+    window.addEventListener("pointermove", onMove);
+    return () => { window.removeEventListener("mousemove", onMove); window.removeEventListener("pointermove", onMove); };
   }, []);
   return null;
 }
