@@ -86,9 +86,9 @@ export default async function HomePage() {
       </section>
 
       {/* Heritage — Archive Plates + Halftone design world */}
-      <section className="relative -mx-4 px-4 py-16 overflow-hidden">
+      <section className="relative -mx-4 px-4 py-24 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/designs/halftone-linen-shirt.webp" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-25" />
+        <img src="/designs/hero-halftone-white-kalu.webp" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#10130d] via-transparent to-[#10130d]" />
         <div className="relative max-w-3xl mx-auto text-center">
           <Reveal>
@@ -104,16 +104,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Halftone hero design — white KALU (approved 2026-12-11) */}
-      <section className="relative -mx-4 overflow-hidden">
-        <Reveal>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/designs/hero-halftone-white-kalu.webp" alt="KALU — Own Your Shade, halftone print series" className="w-full object-cover" />
-        </Reveal>
-        <div className="absolute inset-x-0 bottom-8 text-center">
-          <Link href="/shop" className="btn btn-gold">Explore the Collection</Link>
-        </div>
-      </section>
 
       {/* Philosophy + Intelligence */}
       <section className="bg-emerald-deep text-ivory -mx-4 px-4 py-14 text-center">
