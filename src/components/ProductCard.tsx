@@ -4,7 +4,7 @@ import type { Product } from "@/lib/types";
 
 export default function ProductCard({ p }: { p: Product }) {
   return (
-    <Link href={`/product/${p.id}`} className="group block bg-white border border-black/5">
+    <Link href={`/product/${p.id}`} className="group block bg-white border border-black/5 card-lift">
       <div className="aspect-[3/4] bg-emerald-deep/10 overflow-hidden">
         {p.image_url ? (
           // eslint-disable-next-line @next/next/no-img-element
