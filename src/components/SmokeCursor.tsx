@@ -7,7 +7,7 @@ export default function SmokeCursor() {
     let last = 0;
     const onMove = (e: MouseEvent) => {
       const now = Date.now();
-      if (now - last < 45) return;
+      if (now - last < 30) return;
       last = now;
       const s = document.createElement("div");
       s.className = "smoke-puff";
