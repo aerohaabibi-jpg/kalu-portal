@@ -3,6 +3,8 @@ import { getCollections, getProducts } from "@/lib/data";
 import { STYLES } from "@/lib/demo-data";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
+import LotusJourney from "@/components/LotusJourney";
+import SmokeCursor from "@/components/SmokeCursor";
 
 export default async function HomePage() {
   const [collections, products] = await Promise.all([getCollections(), getProducts()]);
@@ -11,12 +13,15 @@ export default async function HomePage() {
     .slice(0, 8);
 
   return (
-    <div>
+    <div className="relative">
+      <LotusJourney />
+      <SmokeCursor />
+      <div className="relative z-10">
       {/* Hero — men-led editorial campaign */}
       <section className="relative -mx-4 mt-0 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/designs/archive-plate-01-sigiriya.webp"
+          src="/designs/archive-plate-01-sigiriya-v2.webp"
           alt="KALU Archive Plate No. 01 — Sigiriya Study, heritage meets modern styling"
           className="h-[78vh] w-full object-cover object-top hero-zoom"
         />
@@ -99,6 +104,17 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Halftone hero design — white KALU (approved 2026-12-11) */}
+      <section className="relative -mx-4 overflow-hidden">
+        <Reveal>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/designs/hero-halftone-white-kalu.webp" alt="KALU — Own Your Shade, halftone print series" className="w-full object-cover" />
+        </Reveal>
+        <div className="absolute inset-x-0 bottom-8 text-center">
+          <Link href="/shop" className="btn btn-gold">Explore the Collection</Link>
+        </div>
+      </section>
+
       {/* Philosophy + Intelligence */}
       <section className="bg-emerald-deep text-ivory -mx-4 px-4 py-14 text-center">
         <h2 className="serif text-3xl md:text-4xl">Fashion is personal. Your identity is yours.</h2>
@@ -115,6 +131,7 @@ export default async function HomePage() {
           <Link href="/shop" className="btn btn-gold mt-5">Start Your Style Journey</Link>
         </div>
       </section>
+      </div>
     </div>
   );
 }
