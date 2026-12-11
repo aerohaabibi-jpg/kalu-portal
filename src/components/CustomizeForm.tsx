@@ -85,7 +85,8 @@ export default function CustomizeForm({ products, focus }: { products: Product[]
     } catch {}
   }, []);
 
-  const suggestions = products.slice(0, 4);
+  const [showAll, setShowAll] = useState(false);
+  const suggestions = showAll ? products : products.slice(0, 4);
 
   async function confirm() {
     setState("sending");
@@ -156,6 +157,14 @@ export default function CustomizeForm({ products, focus }: { products: Product[]
           </button>
         ))}
       </div>
+
+      {products.length > 4 && (
+        <div className="mt-5 text-center">
+          <button type="button" onClick={() => setShowAll(!showAll)} className="btn btn-outline">
+            {showAll ? "Show Fewer" : `Show All Pieces (${products.length})`}
+          </button>
+        </div>
+      )}
 
       <OptionGrid title="Collar Type" options={COLLARS} value={collar} onChange={setCollar} />
       <OptionGrid title="Button Style & Colour" options={BUTTONS} value={button} onChange={setButton} swatch />
