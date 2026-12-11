@@ -26,7 +26,7 @@ export default async function HomePage() {
           className="h-[78vh] w-full object-cover object-top hero-zoom"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/45 to-charcoal/85 flex flex-col items-center justify-center text-center text-ivory px-4">
-          <p className="serif text-6xl md:text-8xl tracking-[0.2em]">{"KALU".split("").map((ch) => (<span key={ch} className="brand-letter">{ch}</span>))}</p>
+          <p className="serif leading-none text-white" style={{ fontSize: "clamp(5rem, 17vw, 15rem)", letterSpacing: "0.06em" }}>{"KALU".split("").map((ch) => (<span key={ch} className="brand-letter">{ch}</span>))}</p>
           <p className="mt-3 text-xl md:text-3xl tracking-[0.3em] uppercase text-gold">Own Your Shade</p>
           <p className="mt-2 text-sm uppercase tracking-widest">Born in Sri Lanka. Made for the world.</p>
           <p className="mt-4 max-w-xl text-sm md:text-base opacity-90">
@@ -85,6 +85,26 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* The Details — collar, buttons, buckles */}
+      <section className="py-10">
+        <Reveal><h2 className="serif text-3xl md:text-4xl text-center">The Details</h2><div className="gold-line" /></Reveal>
+        <div className="mt-8 grid gap-5 sm:grid-cols-3">
+          {[
+            { src: "/designs/detail-shirt-collar.webp", label: "Camp Collar · Natural Linen" },
+            { src: "/designs/detail-buttons.webp", label: "Button Style · Hand Finished" },
+            { src: "/designs/detail-gurkha-buckles.webp", label: "Gurkha Buckles · Double Strap" },
+          ].map((d, i) => (
+            <Reveal key={d.src} delay={i * 120}>
+              <div className="group overflow-hidden border border-black/5 card-lift">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={d.src} alt={d.label} className="aspect-[3/4] w-full object-cover group-hover:scale-105 transition duration-700" />
+                <p className="bg-white px-4 py-3 text-center text-xs uppercase tracking-[0.25em] text-gold">{d.label}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* Heritage — Archive Plates + Halftone design world */}
       <section className="relative -mx-4 px-4 py-24 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -93,7 +113,7 @@ export default async function HomePage() {
         <div className="relative max-w-3xl mx-auto text-center">
           <Reveal>
             <p className="text-xs uppercase tracking-[0.35em] text-gold">Archive Plates · Halftone Print Series</p>
-            <h2 className="serif text-3xl md:text-5xl mt-3">Heritage is the canvas.<br />You are the shade.</h2>
+            <h2 className="serif text-3xl md:text-5xl mt-3">{"Heritage is the canvas.".split("").map((ch, i) => (<span key={i} className="brand-letter">{ch === " " ? "\u00A0" : ch}</span>))}<br />{"You are the shade.".split("").map((ch, i) => (<span key={i} className="brand-letter">{ch === " " ? "\u00A0" : ch}</span>))}</h2>
             <div className="gold-line" />
             <p className="mt-4 text-sm md:text-base opacity-90">
               From the frescoes of Sigiriya to the streets of Colombo — KALU designs carry Sri Lankan
