@@ -26,7 +26,7 @@ export default async function HomePage() {
           className="h-[78vh] w-full object-cover object-top hero-zoom"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/45 to-charcoal/85 flex flex-col items-center justify-center text-center text-ivory px-4">
-          <p className="serif text-6xl md:text-8xl tracking-[0.2em]">KALU</p>
+          <p className="serif text-6xl md:text-8xl tracking-[0.2em]">{"KALU".split("").map((ch) => (<span key={ch} className="brand-letter">{ch}</span>))}</p>
           <p className="mt-3 text-xl md:text-3xl tracking-[0.3em] uppercase text-gold">Own Your Shade</p>
           <p className="mt-2 text-sm uppercase tracking-widest">Born in Sri Lanka. Made for the world.</p>
           <p className="mt-4 max-w-xl text-sm md:text-base opacity-90">

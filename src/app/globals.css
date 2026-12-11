@@ -97,15 +97,41 @@ html { scroll-behavior: smooth; }
 
 /* Smoke cursor trail */
 .smoke-puff {
-  position: fixed; width: 24px; height: 24px; border-radius: 50%;
-  pointer-events: none; z-index: 60;
-  background: radial-gradient(circle, rgba(239,234,216,.5), rgba(217,164,65,.22) 55%, rgba(217,164,65,0) 72%);
-  filter: blur(5px);
-  transform: translate(-50%,-50%);
-  animation: smokePuff 1.1s ease-out forwards;
+  position: fixed; width: 34px; height: 34px; border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  background: radial-gradient(circle, rgba(239,234,216,.75), rgba(217,164,65,.4) 55%, rgba(217,164,65,0) 72%);
+  filter: blur(4px);
+  animation: smokePuff 1.2s ease-out forwards;
 }
 @keyframes smokePuff {
-  0% { opacity: .85; scale: .5; }
-  100% { opacity: 0; scale: 2.1; translate: 0 -26px; }
+  0% { opacity: .9; transform: translate(-50%,-50%) scale(.5); }
+  100% { opacity: 0; transform: translate(-50%,-130%) scale(2.2); }
 }
 @media (prefers-reduced-motion: reduce) { .smoke-puff { display: none; } }
+
+/* Brand letters pop when cursor passes */
+.brand-letter {
+  display: inline-block;
+  transition: transform .75s cubic-bezier(.22,1,.36,1);
+}
+.brand-letter:hover {
+  transform: scale(1.35);
+}
+
+/* 3D lotus petals */
+.lotus-petal {
+  position: absolute; left: 50%; bottom: 10px;
+  width: 66px; height: 136px; margin-left: -33px;
+  border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%;
+  transform-origin: 50% 100%;
+  box-shadow: inset -10px 0 18px rgba(160,90,70,.35), inset 10px 0 18px rgba(255,255,255,.5);
+}
+.lotus-back { background: linear-gradient(to top, #a96a5c, #e3b49c 55%, #f7e3cf); }
+.lotus-mid { background: linear-gradient(to top, #c98a7d, #f3d9c8 55%, #fdf3e3); }
+.lotus-front { background: linear-gradient(to top, #d9a441, #f6e3c2 45%, #fffaf0); }
+.lotus-core {
+  position: absolute; left: 50%; bottom: 24px;
+  width: 38px; height: 38px; margin-left: -19px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #fff3c4, #d9a441 68%, #a97a24);
+  box-shadow: 0 0 24px rgba(217,164,65,.8);
+}
