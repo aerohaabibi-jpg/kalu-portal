@@ -22,6 +22,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link className="btn btn-outline !py-2 !px-3" href="/admin/products">Products</Link>
           <Link className="btn btn-outline !py-2 !px-3" href="/admin/collections">Collections</Link>
           <Link className="btn btn-outline !py-2 !px-3" href="/admin/orders">Orders</Link>
+          <Link className="btn btn-outline !py-2 !px-3" href="/admin/customizations">Customizations</Link>
           <Link className="btn btn-outline !py-2 !px-3" href="/admin/settings">Settings</Link>
           {email && (
             <form action={signOut}><button className="btn btn-dark !py-2 !px-3" type="submit">Sign out</button></form>
