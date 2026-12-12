@@ -135,8 +135,9 @@ export default async function HomePage() {
         <div id="intelligence" className="mt-8">
           <p className="serif text-2xl text-gold">Your style. Understood.</p>
           <p className="mt-2 text-sm opacity-90">
-            KALU Intelligence — TONE, FIT, FABRIC and STYLE — is coming to this portal as the next phase.
-            For now, browse by style and find the fit that is yours.
+            Ask KALU is live — tap the chat and tell it your skin tone, occasion and style in English or
+            Singlish, and it will recommend real pieces for you. The full TONE, FIT, FABRIC and STYLE
+            questionnaire is the next phase.
           </p>
           <Link href="/shop" className="btn btn-gold mt-5">Start Your Style Journey</Link>
         </div>
