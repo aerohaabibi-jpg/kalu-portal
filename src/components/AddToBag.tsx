@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useCart } from "@/lib/cart";
 import { LKR } from "@/lib/format";
 import type { Product } from "@/lib/types";
+import ColourDot from "@/components/ColourDot";
 
 export default function AddToBag({ p }: { p: Product }) {
   const { add } = useCart();
@@ -16,7 +17,7 @@ export default function AddToBag({ p }: { p: Product }) {
         <label className="label">Colour — {colour}</label>
         <div className="flex gap-2 flex-wrap">
           {p.colours.map((c) => (
-            <button key={c} onClick={() => setColour(c)} className={`btn !py-2 !px-3 ${colour === c ? "btn-dark" : "btn-outline"}`}>{c}</button>
+            <button key={c} onClick={() => setColour(c)} className={`btn !py-2 !px-3 inline-flex items-center gap-2 ${colour === c ? "btn-dark" : "btn-outline"}`}><ColourDot name={c} size={16} />{c}</button>
           ))}
         </div>
       </div>

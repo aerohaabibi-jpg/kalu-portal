@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LKR } from "@/lib/format";
 import type { Product } from "@/lib/types";
+import ColourDot from "@/components/ColourDot";
 
 export default function ProductCard({ p }: { p: Product }) {
   return (
@@ -17,7 +18,10 @@ export default function ProductCard({ p }: { p: Product }) {
         <p className="text-[11px] uppercase tracking-widest text-emerald-deep">{p.style || p.category}</p>
         <h3 className="serif text-lg leading-snug mt-1">{p.name}</h3>
         <p className="mt-1 font-medium">{LKR(p.price_lkr)}</p>
-        <p className="text-xs mt-1 opacity-70">{p.colours.join(" · ")} — sizes {p.sizes.join(", ")}</p>
+        <p className="text-xs mt-1 opacity-80 flex flex-wrap items-center gap-x-2 gap-y-1">
+          {p.colours.map((c) => (<span key={c} className="inline-flex items-center gap-1"><ColourDot name={c} />{c}</span>))}
+          <span>— sizes {p.sizes.join(", ")}</span>
+        </p>
         {p.stock <= 5 && p.stock > 0 && <p className="text-xs mt-1 text-red-700">Only {p.stock} left</p>}
         {p.stock === 0 && <p className="text-xs mt-1 text-red-700">Out of stock</p>}
         {p.is_demo && <p className="text-[11px] mt-1 uppercase tracking-wider opacity-50">Demo product</p>}
