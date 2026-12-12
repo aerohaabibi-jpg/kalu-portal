@@ -12,8 +12,8 @@ begin
   update public.orders
      set address_line = trim(p_address),
          city = trim(p_city),
-         district = nullif(trim(coalesce(p_district,'')), ''),
-         notes = nullif(trim(coalesce(p_notes,'')), '')
+         district = coalesce(nullif(trim(coalesce(p_district,'')), ''), district),
+         notes = coalesce(nullif(trim(coalesce(p_notes,'')), ''), notes)
    where order_code = upper(trim(p_code))
      and phone = trim(p_phone)
      and status in ('pending','confirmed');
