@@ -1,4 +1,5 @@
 "use client";
+import ColourDot from "@/components/ColourDot";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
@@ -96,7 +97,7 @@ export default function CheckoutPage() {
           <div className="mt-3 space-y-2 text-sm">
             {items.map((i) => (
               <p key={`${i.productId}-${i.size}-${i.colour}`} className="flex justify-between gap-2">
-                <span>{i.name} ({i.colour}, {i.size}) × {i.quantity}</span><span>{LKR(i.price * i.quantity)}</span>
+                <span className="inline-flex items-center gap-1.5">{i.name} (<ColourDot name={i.colour} />{i.colour}, {i.size}) × {i.quantity}</span><span>{LKR(i.price * i.quantity)}</span>
               </p>
             ))}
           </div>
