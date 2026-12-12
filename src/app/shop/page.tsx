@@ -1,6 +1,7 @@
 import { getCollections, getProducts } from "@/lib/data";
 import { STYLES } from "@/lib/demo-data";
 import ProductCard from "@/components/ProductCard";
+import ColourDot from "@/components/ColourDot";
 
 export default async function ShopPage({
   searchParams,
@@ -41,7 +42,14 @@ export default async function ShopPage({
         <div><label className="label">Size</label>
           <select name="size" defaultValue={sp.size ?? ""} className={sel}><option value="">All</option>{sizes.map((s) => <option key={s}>{s}</option>)}</select></div>
         <div><label className="label">Colour</label>
-          <select name="colour" defaultValue={sp.colour ?? ""} className={sel}><option value="">All</option>{colours.map((s) => <option key={s}>{s}</option>)}</select></div>
+          <div className="flex flex-wrap gap-1.5 max-w-md">
+            <label className="inline-flex items-center gap-1.5 border border-black/15 px-2 py-1 text-xs cursor-pointer"><input type="radio" name="colour" value="" defaultChecked={!sp.colour} />All</label>
+            {colours.map((s) => (
+              <label key={s} className="inline-flex items-center gap-1.5 border border-black/15 px-2 py-1 text-xs cursor-pointer">
+                <input type="radio" name="colour" value={s} defaultChecked={sp.colour === s} /><ColourDot name={s} />{s}
+              </label>
+            ))}
+          </div></div>
         <div><label className="label">Max price (LKR)</label><input name="max" type="number" defaultValue={sp.max ?? ""} className={sel} placeholder="15000" /></div>
         {sp.gender && <input type="hidden" name="gender" value={sp.gender} />}
         {sp.collection && <input type="hidden" name="collection" value={sp.collection} />}
