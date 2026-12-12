@@ -1,4 +1,5 @@
 "use client";
+import ColourDot from "@/components/ColourDot";
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
 import { LKR } from "@/lib/format";
@@ -24,7 +25,7 @@ export default function CartPage() {
                 )}
                 <div className="flex-1">
                   <p className="serif text-lg">{i.name}</p>
-                  <p className="text-sm opacity-70">{i.colour} · Size {i.size}</p>
+                  <p className="text-sm opacity-80 inline-flex items-center gap-1.5"><ColourDot name={i.colour} />{i.colour} · Size {i.size}</p>
                   <p className="mt-1">{LKR(i.price * i.quantity)}</p>
                 </div>
                 <input type="number" min={0} value={i.quantity} onChange={(e) => setQty(i.productId, i.size, i.colour, parseInt(e.target.value || "0", 10))} className="input !w-20" aria-label="Quantity" />
