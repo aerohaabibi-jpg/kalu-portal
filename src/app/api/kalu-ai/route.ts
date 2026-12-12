@@ -52,7 +52,23 @@ function productCards(products: Product[], ids: string[]) {
 
 /** Rule-based fallback: honest, catalogue-only, no fake AI claims. */
 function ruleBasedReply(message: string, products: Product[]) {
-  const text = message.toLowerCase();
+  // Normalise common Singlish (romanised Sinhala) so Sri Lankan customers
+  // can type the way they actually talk: "mage skin eka brown",
+  // "kalu sama, thel sahithai, magul gedarata kamisayak ona", etc.
+  // "kalu" alone is the brand name, so it only becomes "black" next to skin.
+  const text = message
+    .toLowerCase()
+    .replace(/\bsama\b/g, "skin")
+    .replace(/\bdumburu\b/g, "brown")
+    .replace(/\bsudu\b/g, "white")
+    .replace(/\bkalu(?=\s+skin\b)/g, "black")
+    .replace(/\bskin\s+eka\b/g, "skin is")
+    .replace(/\bskin (?:is )?kalu\w*\b/g, "skin is black")
+    .replace(/\bthel\b/g, "oily")
+    .replace(/\bviyali\b/g, "dry")
+    .replace(/\bmagul\b|\bmangalya\w*\b/g, "wedding")
+    .replace(/\bkamisaya\w*\b/g, "shirt")
+    .replace(/\bkalisama\w*\b/g, "pant");
   const active = products.filter((p) => p.is_active && p.stock > 0);
 
   const wantsWomen = /\b(woman|women|female|girl|ladies|her|she)\b/.test(text);
@@ -64,9 +80,9 @@ function ruleBasedReply(message: string, products: Product[]) {
   // Skin-tone context: "black/dark/brown skin", "oily skin", complexion, tone.
   // In that case black/dark describes the PERSON, not a colour they want to wear.
   const skinContext = /skin|complexion|undertone|oily|dry|sensitive/.test(text);
-  const deepSkin = /black skin|dark skin|deep skin|skin is black|skin is dark|very dark/.test(text);
-  const brownSkin = /brown skin|skin is brown|medium skin|wheatish|tan skin/.test(text);
-  const fairSkin = /fair skin|light skin|white skin|skin is fair|pale skin/.test(text);
+  const deepSkin = /(black|dark|deep)( oily| dry| sensitive)? skin|skin is black|skin is dark|very dark/.test(text);
+  const brownSkin = /brown( oily| dry| sensitive)? skin|skin is brown|medium skin|wheatish|tan skin/.test(text);
+  const fairSkin = /(fair|light|white)( oily| dry| sensitive)? skin|skin is fair|pale skin/.test(text);
   const darkSkin = deepSkin || brownSkin;
   const oilySkin = /oily/.test(text);
   const drySkin = /dry skin|skin is dry/.test(text);
@@ -129,14 +145,12 @@ function ruleBasedReply(message: string, products: Product[]) {
   if (fairSkin) parts.push("For fair skin, deep emerald, navy, rust, maroon and charcoal give beautiful contrast; very pale ivory/white can wash you out a little.");
   if (brownSkin) parts.push("Brown skin carries almost every colour beautifully — ivory, emerald, mustard and rust especially glow on you.");
   if (drySkin) parts.push("For dry skin, soft cotton or linen blends feel gentler; avoid rough, scratchy fabrics against the skin.");
+  if (oilySkin) parts.push("For oily skin in our heat, breathable linen or cotton is your friend — it absorbs moisture and keeps the shirt from clinging or shining.");
   let advice = parts.length ? parts.join(" ") + " " : "";
   if (deepSkin)
     advice +=
       "For deep/black skin, colours with warmth and contrast make you glow: ivory, cream, sand, mustard, deep emerald, rust and champagne gold. " +
-      "Pure black can look a little flat against deep skin unless you add contrast (a gold chain, light trousers). " +
-      (oilySkin
-        ? "For oily skin in our heat, breathable linen or cotton is your friend — it absorbs moisture and keeps the shirt from clinging or shining. "
-        : "");
+      "Pure black can look a little flat against deep skin unless you add contrast (a gold chain, light trousers). ";
   else if (!advice && /linen/.test(text))
     advice =
       "Linen is perfect for Sri Lanka's heat: it breathes, absorbs moisture and its natural texture is part of the look. ";
