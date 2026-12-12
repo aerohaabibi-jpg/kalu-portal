@@ -14,7 +14,7 @@ export default function AddToBag({ p }: { p: Product }) {
   return (
     <div className="mt-6 space-y-4">
       <div>
-        <label className="label">Colour — {colour}</label>
+        <label className="label inline-flex items-center gap-1.5">Colour — <ColourDot name={colour} size={16} />{colour}</label>
         <div className="flex gap-2 flex-wrap">
           {p.colours.map((c) => (
             <button key={c} onClick={() => setColour(c)} className={`btn !py-2 !px-3 inline-flex items-center gap-2 ${colour === c ? "btn-dark" : "btn-outline"}`}><ColourDot name={c} size={16} />{c}</button>
