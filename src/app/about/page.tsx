@@ -16,7 +16,8 @@ export default function AboutPage() {
       <p className="mt-3 leading-relaxed">
         Our personal styling system has four parts: <strong>TONE</strong> (your colours), <strong>FIT</strong>{" "}
         (your size and preferred fit), <strong>FABRIC</strong> (comfort for Sri Lanka&apos;s climate) and{" "}
-        <strong>STYLE</strong> (outfits built from real KALU pieces). The full questionnaire experience is the
+        <strong>STYLE</strong> (outfits built from real KALU pieces). Ask KALU chat is already live on this
+        portal — in English or Singlish. The full questionnaire experience is the
         next phase of this portal; recommendations will always explain the simple rules behind them — we never
         pretend a feature works when it does not.
       </p>
