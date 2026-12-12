@@ -105,6 +105,24 @@ export async function trackOrder(orderCode: string, phone: string) {
   return Array.isArray(data) && data.length ? data[0] : null;
 }
 
+/** Customer updates delivery location before dispatch (code + phone must match). */
+export async function updateDeliveryLocation(input: {
+  orderCode: string; phone: string; address_line: string; city: string; district?: string; notes?: string;
+}): Promise<{ ok: boolean; error?: string }> {
+  if (!isSupabaseConfigured()) return { ok: false, error: "Shop database is not connected yet." };
+  if (input.address_line.trim().length < 5 || input.city.trim().length < 2)
+    return { ok: false, error: "Please enter the new delivery address and city." };
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("update_delivery_location", {
+    p_code: input.orderCode, p_phone: input.phone,
+    p_address: input.address_line, p_city: input.city,
+    p_district: input.district ?? "", p_notes: input.notes ?? "",
+  });
+  if (error) return { ok: false, error: "Could not update yet. Please try again or contact the shop." };
+  if (!data) return { ok: false, error: "Update not allowed — check your code/phone, or your order may already be dispatched. Contact the shop and we will help." };
+  return { ok: true };
+}
+
 /* ---------------- Admin actions (require a logged-in admin session; RLS enforces this) ---------------- */
 
 async function requireAdmin() {
