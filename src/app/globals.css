@@ -117,20 +117,38 @@ html { scroll-behavior: smooth; }
   transform: scale(1.35);
 }
 
-/* 3D lotus petals */
+/* 3D lotus petals — realistic shading, veins, pink tips */
 .lotus-petal {
   position: absolute; left: 50%; bottom: 10px;
-  width: 66px; height: 136px; margin-left: -33px;
-  border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%;
+  width: 68px; height: 142px; margin-left: -34px;
+  border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
   transform-origin: 50% 100%;
-  box-shadow: inset -10px 0 18px rgba(160,90,70,.35), inset 10px 0 18px rgba(255,255,255,.5);
+  box-shadow: inset -14px 0 22px rgba(150,70,60,.45), inset 12px 0 20px rgba(255,255,255,.65), inset 0 -26px 30px rgba(140,80,40,.35), 0 6px 14px rgba(0,0,0,.35);
 }
-.lotus-back { background: linear-gradient(to top, #a96a5c, #e3b49c 55%, #f7e3cf); }
-.lotus-mid { background: linear-gradient(to top, #c98a7d, #f3d9c8 55%, #fdf3e3); }
-.lotus-front { background: linear-gradient(to top, #d9a441, #f6e3c2 45%, #fffaf0); }
+.lotus-petal::after {
+  content: ""; position: absolute; inset: 6% 18% 4% 18%;
+  border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+  background:
+    linear-gradient(to right, transparent 48%, rgba(170,90,80,.35) 50%, transparent 52%),
+    repeating-linear-gradient(84deg, transparent 0 7px, rgba(180,100,90,.13) 7px 8px);
+  filter: blur(.4px);
+}
+.lotus-back { background: linear-gradient(to top, #8f5546 0%, #c98a7d 34%, #eec9b8 68%, #f6c9bd 88%, #e79a9a 100%); }
+.lotus-mid { background: linear-gradient(to top, #a96a5c 0%, #e3b49c 36%, #fbeedd 70%, #f9d7c8 88%, #eda3a3 100%); }
+.lotus-front { background: linear-gradient(to top, #c98a3d 0%, #f0d9ae 34%, #fffaf0 68%, #fbe3d3 88%, #f2b1a7 100%); }
 .lotus-core {
-  position: absolute; left: 50%; bottom: 24px;
-  width: 38px; height: 38px; margin-left: -19px; border-radius: 50%;
-  background: radial-gradient(circle at 38% 32%, #fff3c4, #d9a441 68%, #a97a24);
-  box-shadow: 0 0 24px rgba(217,164,65,.8);
+  position: absolute; left: 50%; bottom: 22px;
+  width: 40px; height: 40px; margin-left: -20px; border-radius: 50% 50% 46% 46%;
+  background: radial-gradient(circle at 38% 30%, #fff6c9, #e9bd55 55%, #b9822a 88%);
+  box-shadow: 0 0 26px rgba(217,164,65,.85), inset -6px -8px 14px rgba(120,70,10,.45);
+}
+.lotus-stamen {
+  position: absolute; bottom: 52px; width: 2px; margin-left: -1px;
+  background: linear-gradient(to top, #d9a441, #ffe9a8);
+  transform-origin: 50% 100%; border-radius: 2px;
+}
+.lotus-stamen::after {
+  content: ""; position: absolute; top: -5px; left: -2.5px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fffbe0, #e9bd55 70%);
 }
