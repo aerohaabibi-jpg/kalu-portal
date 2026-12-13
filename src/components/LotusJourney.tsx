@@ -6,16 +6,18 @@ import { useEffect, useRef } from "react";
  * BEHIND the page text, slowly spinning, coming forward from the
  * background and blooming open as the customer scrolls.
  */
-const PETALS: { a: number; z: number; cls: string }[] = [
-  { a: -66, z: -52, cls: "lotus-back" },
-  { a: 66, z: -52, cls: "lotus-back" },
-  { a: -42, z: -36, cls: "lotus-back" },
-  { a: 42, z: -36, cls: "lotus-back" },
-  { a: -26, z: -20, cls: "lotus-mid" },
-  { a: 26, z: -20, cls: "lotus-mid" },
-  { a: -13, z: -8, cls: "lotus-mid" },
-  { a: 13, z: -8, cls: "lotus-mid" },
-  { a: 0, z: 8, cls: "lotus-front" },
+const PETALS: { a: number; z: number; cls: string; ry: number; s: number }[] = [
+  { a: -78, z: -64, cls: "lotus-back", ry: -38, s: 0.92 },
+  { a: 78, z: -64, cls: "lotus-back", ry: 38, s: 0.92 },
+  { a: -56, z: -48, cls: "lotus-back", ry: -30, s: 1.0 },
+  { a: 56, z: -48, cls: "lotus-back", ry: 30, s: 1.0 },
+  { a: -38, z: -34, cls: "lotus-mid", ry: -22, s: 1.04 },
+  { a: 38, z: -34, cls: "lotus-mid", ry: 22, s: 1.04 },
+  { a: -22, z: -20, cls: "lotus-mid", ry: -14, s: 1.02 },
+  { a: 22, z: -20, cls: "lotus-mid", ry: 14, s: 1.02 },
+  { a: -11, z: -8, cls: "lotus-front", ry: -7, s: 0.96 },
+  { a: 11, z: -8, cls: "lotus-front", ry: 7, s: 0.96 },
+  { a: 0, z: 6, cls: "lotus-front", ry: 0, s: 0.9 },
 ];
 
 export default function LotusJourney() {
@@ -39,7 +41,7 @@ export default function LotusJourney() {
       PETALS.forEach((petal, i) => {
         const el = petalRefs.current[i];
         if (el) {
-          el.style.transform = `translateZ(${petal.z}px) rotate(${petal.a * (0.22 + p * 0.98)}deg)`;
+          el.style.transform = `translateZ(${petal.z}px) rotateY(${petal.ry * (0.4 + p * 0.6)}deg) rotate(${petal.a * (0.18 + p * 1.0)}deg) scale(${petal.s})`;
         }
       });
       raf = requestAnimationFrame(frame);
@@ -71,6 +73,9 @@ export default function LotusJourney() {
           />
         ))}
         <div className="lotus-core" />
+        {[-18,-11,-5,0,5,11,18].map((x,i)=>(
+          <span key={i} className="lotus-stamen" style={{ left: `calc(50% + ${x}px)`, height: 22 + (i%3)*5, transform: `rotate(${x*0.9}deg)` }} />
+        ))}
       </div>
     </div>
   );
