@@ -3,7 +3,7 @@ import { subscribeNewsletter } from "@/app/actions";
 
 export default function Footer() {
   return (
-    <footer className="bg-charcoal text-ivory mt-20">
+    <footer className="relative z-10 bg-charcoal text-ivory mt-20">
       <div className="mx-auto max-w-7xl px-4 py-12 grid gap-10 md:grid-cols-3">
         <div>
           <p className="serif text-2xl tracking-[0.25em]">KALU</p>

@@ -31,9 +31,10 @@ export default function LotusJourney() {
       const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
       const flower = flowerRef.current;
       if (flower) {
-        const scale = 0.4 + p * 1.35;
+        const mobile = window.innerWidth < 640;
+        const scale = (0.4 + p * 1.35) * (mobile ? 0.5 : 1);
         flower.style.transform = `translate(-50%,-50%) scale(${scale}) rotateX(${20 - p * 12}deg) rotateY(${spin}deg)`;
-        flower.style.opacity = String(0.3 + Math.min(1, p * 2.2) * 0.6);
+        flower.style.opacity = String((0.3 + Math.min(1, p * 2.2) * 0.6) * (mobile ? 0.55 : 1));
       }
       PETALS.forEach((petal, i) => {
         const el = petalRefs.current[i];
