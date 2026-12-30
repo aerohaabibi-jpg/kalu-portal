@@ -27,16 +27,21 @@ export default function LotusJourney() {
   useEffect(() => {
     let raf = 0;
     let spin = 0;
+    let smoothP = 0;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const frame = () => {
-      spin += 0.45;
+      spin += reduced ? 0 : 0.3;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      const target = reduced ? 0.65 : max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      smoothP += (target - smoothP) * 0.06;
+      const p = smoothP;
       const flower = flowerRef.current;
       if (flower) {
         const mobile = window.innerWidth < 640;
         const scale = (0.4 + p * 1.35) * (mobile ? 0.5 : 1);
         flower.style.transform = `translate(-50%,-50%) scale(${scale}) rotateX(${20 - p * 12}deg) rotateY(${spin}deg)`;
         flower.style.opacity = String((0.3 + Math.min(1, p * 2.2) * 0.6) * (mobile ? 0.55 : 1));
+        flower.style.setProperty("--lotus-p", p.toFixed(3));
       }
       PETALS.forEach((petal, i) => {
         const el = petalRefs.current[i];
@@ -70,6 +75,23 @@ export default function LotusJourney() {
               petalRefs.current[i] = el;
             }}
             className={`lotus-petal ${petal.cls}`}
+          />
+        ))}
+        {[
+          [-95, 30, 9], [-70, -18, 6], [-42, 58, 7], [-18, -52, 5], [8, 72, 8],
+          [34, -38, 6], [62, 44, 9], [88, -8, 6], [105, 52, 7], [-108, 74, 6],
+          [48, 88, 5], [-58, 96, 6],
+        ].map(([x, y, size], i) => (
+          <span
+            key={`pollen-${i}`}
+            className="lotus-pollen"
+            style={{
+              left: `calc(50% + ${x}px)`,
+              top: `${y}px`,
+              width: size,
+              height: size,
+              animationDelay: `${i * 0.45}s`,
+            }}
           />
         ))}
         <div className="lotus-core" />
