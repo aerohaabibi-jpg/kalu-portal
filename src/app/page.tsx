@@ -5,6 +5,7 @@ import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
 import LotusJourney from "@/components/LotusJourney";
 import SmokeCursor from "@/components/SmokeCursor";
+import Hero3D from "@/components/Hero3D";
 
 export default async function HomePage() {
   const [collections, products] = await Promise.all([getCollections(), getProducts()]);
@@ -17,28 +18,50 @@ export default async function HomePage() {
       <LotusJourney />
       <SmokeCursor />
       <div className="relative z-10">
-      {/* Hero — men-led editorial campaign */}
-      <section className="relative -mx-4 mt-0 overflow-hidden">
+      {/* Hero — 3D tilt + kinetic type + glass panel */}
+      <Hero3D className="relative -mx-4 mt-0 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/designs/archive-plate-01-sigiriya-v2.webp"
           alt="KALU Archive Plate No. 01 — Sigiriya Study, heritage meets modern styling"
-          className="h-[78vh] w-full object-cover object-top hero-zoom"
+          className="h-[82vh] min-h-[540px] w-full object-cover object-top hero-zoom"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/45 to-charcoal/85 flex flex-col items-center justify-center text-center text-ivory px-4">
-          <p className="serif leading-none text-white" style={{ fontSize: "clamp(5rem, 17vw, 15rem)", letterSpacing: "0.06em" }}>{"KALU".split("").map((ch) => (<span key={ch} className="brand-letter">{ch}</span>))}</p>
-          <p className="mt-3 text-xl md:text-3xl tracking-[0.3em] uppercase text-gold">Own Your Shade</p>
-          <p className="mt-2 text-sm uppercase tracking-widest">Born in Sri Lanka. Made for the world.</p>
-          <p className="mt-4 max-w-xl text-sm md:text-base opacity-90">
-            Fashion should understand the individual. Discover clothing and personal styling designed around
-            your preferences, proportions and lifestyle. <span className="text-gold">Anyone Can Style.</span>
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3 justify-center">
-            <Link href="/shop" className="btn btn-gold">Explore Collection</Link>
-            <Link href="/about#intelligence" className="btn border-ivory text-ivory">Discover Your Style</Link>
+        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/40 to-charcoal/85 flex flex-col items-center justify-center text-center text-ivory px-4 py-10">
+          <div className="glass depth-2 rounded-[2rem] px-6 py-8 md:px-14 md:py-10 max-w-3xl">
+            <p className="serif leading-none text-white depth-3" style={{ fontSize: "clamp(4.5rem, 16vw, 13rem)", letterSpacing: "0.06em" }}>
+              {"KALU".split("").map((ch, i) => (
+                <span key={i} className="kinetic-letter" style={{ animationDelay: `${i * 0.14}s, ${1 + i * 0.22}s` }}>{ch}</span>
+              ))}
+            </p>
+            <p className="mt-3 text-xl md:text-3xl tracking-[0.3em] uppercase text-gold">
+              {"Own Your Shade".split(" ").map((w, i) => (
+                <span key={i} className="kinetic-word" style={{ animationDelay: `${0.55 + i * 0.18}s` }}>{w}{i < 2 ? "\u00A0" : ""}</span>
+              ))}
+            </p>
+            <p className="mt-2 text-sm uppercase tracking-widest">Born in Sri Lanka. Made for the world.</p>
+            <p className="mt-4 max-w-xl mx-auto text-sm md:text-base opacity-90">
+              Fashion should understand the individual. Discover clothing and personal styling designed around
+              your preferences, proportions and lifestyle. <span className="text-gold">Anyone Can Style.</span>
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3 justify-center depth-1">
+              <Link href="/shop" className="btn btn-gold">Explore Collection</Link>
+              <Link href="/about#intelligence" className="btn glass text-ivory">Discover Your Style</Link>
+            </div>
           </div>
+          <span aria-hidden className="glass float-chip hidden md:block absolute left-[7%] top-[24%] rounded-full px-4 py-2 text-[11px] uppercase tracking-[0.25em] text-gold">Natural Linen</span>
+          <span aria-hidden className="glass float-chip hidden md:block absolute right-[7%] top-[34%] rounded-full px-4 py-2 text-[11px] uppercase tracking-[0.25em] text-gold" style={{ animationDelay: "1.2s" }}>Gurkha Fit</span>
+          <span aria-hidden className="glass float-chip hidden lg:block absolute right-[12%] bottom-[18%] rounded-full px-4 py-2 text-[11px] uppercase tracking-[0.25em] text-gold" style={{ animationDelay: "2.1s" }}>Anyone Can Style</span>
         </div>
-      </section>
+      </Hero3D>
+
+      {/* Kinetic marquee */}
+      <div aria-hidden className="marquee -mx-4 border-y border-gold/30 bg-charcoal/60 py-3">
+        <div className="marquee-track serif text-lg md:text-xl tracking-[0.3em] uppercase text-gold">
+          {[0, 1].map((n) => (
+            <span key={n} className="pr-2">Own Your Shade&nbsp;&nbsp;✦&nbsp;&nbsp;Anyone Can Style&nbsp;&nbsp;✦&nbsp;&nbsp;Born in Sri Lanka&nbsp;&nbsp;✦&nbsp;&nbsp;Made for the World&nbsp;&nbsp;✦&nbsp;&nbsp;</span>
+          ))}
+        </div>
+      </div>
 
       {/* Collections */}
       <section id="collections" className="py-14">
@@ -50,7 +73,7 @@ export default async function HomePage() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={c.image_url} alt={c.name} className="aspect-[3/4] w-full object-cover group-hover:scale-105 transition duration-500" />
               )}
-              <div className="absolute inset-x-0 bottom-0 bg-charcoal/75 text-ivory p-4">
+              <div className="glass-dark absolute inset-x-3 bottom-3 rounded-2xl text-ivory p-4">
                 <p className="serif text-lg">{c.name}</p>
                 <p className="text-xs opacity-80">{c.tagline}</p>
               </div>
@@ -65,7 +88,7 @@ export default async function HomePage() {
         <p className="text-center mt-2 opacity-80">Every style, for every shade. Anyone Can Style.</p>
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {STYLES.map((s) => (
-            <Link key={s} href={`/shop?style=${encodeURIComponent(s)}`} className="border border-charcoal/20 bg-white px-6 py-8 text-center hover:bg-emerald-deep hover:text-ivory transition">
+            <Link key={s} href={`/shop?style=${encodeURIComponent(s)}`} className="glass-card rounded-2xl px-6 py-8 text-center hover:bg-emerald-deep hover:text-ivory transition card-lift">
               <span className="serif text-xl">{s}</span>
             </Link>
           ))}
@@ -98,7 +121,7 @@ export default async function HomePage() {
               <Link href={d.href} className="group block overflow-hidden border border-black/5 card-lift">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={d.src} alt={d.label} className="aspect-[3/4] w-full object-cover group-hover:scale-105 transition duration-700" />
-                <p className="bg-white px-4 py-3 text-center text-xs uppercase tracking-[0.25em] text-gold">{d.label} — Tap to Customize</p>
+                <p className="glass-dark px-4 py-3 text-center text-xs uppercase tracking-[0.25em] text-gold">{d.label} — Tap to Customize</p>
               </Link>
             </Reveal>
           ))}
